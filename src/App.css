@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+
+
+* {
+  /* margin: 0;
+    padding: 0; */
+  box-sizing: border-box;
+}
+
+@theme {
+  /* COLOURS BODY */
+
+  --color-main-body: #40bcd8;
+  /* Soft teal-blue – calm, medical feel */
+  --color-primary-body: #004e89;
+  /* Professional navy – trust and stability */
+  --color-secondary-body: #e7f7fa;
+  /* Very light cyan – clean and gentle */
+  --color-tertiary-body: #cbeff4;
+  /* Pale teal – visually distinct from secondary */
+  --color-main-font: #1a1a1a;
+  /* Slightly deeper black for better contrast */
+  --color-tertiary-font: #c62828;
+  /* Muted medical red – being too aggressive */
+
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Inter", sans-serif;
+
+
+
+
+
+
+
+  /* NAV ANIMATION */
+  --animate-navBar: navBar 0.3s ease-in-out forwards;
+
+  @keyframes navBar {
+    0% {
+      transform: scaleX(0);
+    }
+
+    80% {
+      transform: scaleX(1.2);
+    }
+
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  --animate-navIcon: navIcon 0.3s ease-in-out forwards;
+
+  @keyframes navIcon {
+    0% {
+      transform: rotate(0);
+    }
+
+    80% {
+      transform: rotate(570deg);
+    }
+
+    100% {
+      transform: rotate(0);
+    }
+  }
+
+  /* MARQUEE ANIMATION */
+  --animate-marquee: marquee 300s linear infinite;
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-main-font);
+}
+
+
+
+/* SWIPPER STYLES */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #005792;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #005792 !important;
+}
+
+/* app.css */
+.custom-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  /* default 1 column */
+  gap: 1.5rem;
+  /* Tailwind's gap-6 ~ 1.5rem */
+}
+
+@media (min-width: 480px) {
+  .custom-grid {
+    grid-template-columns: repeat(2, 1fr);
+    /* 2 columns on small tablets */
+  }
+}
+
+@media (min-width: 1024px) {
+  .custom-grid {
+    grid-template-columns: repeat(4, 1fr);
+    /* 4 columns on desktop */
+  }
+}
+
+
+@media (max-width: 768px) {
+  .swiper-slide {
+    flex-direction: column-reverse !important;
+    text-align: center !important;
+  }
+}
