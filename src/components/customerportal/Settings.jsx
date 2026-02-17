@@ -2,11 +2,11 @@ import { useState } from "react";
 import {
     Lock, Key, User, Landmark, Smartphone, Mail, UploadCloud, Info, GlobeLock, PiggyBank, ArrowLeft
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+
 
 
 export default function SettingsPage() {
-    const [activeTab, setActiveTab] = useState("security");
+    const [activeTab, setActiveTab] = useState("personal");
     const [pin, setPin] = useState("");
     const [newPin, setNewPin] = useState("");
     const [password, setPassword] = useState("");
@@ -19,7 +19,7 @@ export default function SettingsPage() {
     const [collectionMomoNetwork, setCollectionMomoNetwork] = useState("");
     const [collectionBankName, setCollectionBankName] = useState("");
     const [collectionAccountName, setCollectionAccountName] = useState("");
-    const navigate = useNavigate();
+    // const navigate = useNavigate();
     const [payoutAccount, setPayoutAccount] = useState("");
     const [collectionAccount, setCollectionAccount] = useState("");
     const [personalInfo, setPersonalInfo] = useState({
@@ -34,7 +34,7 @@ export default function SettingsPage() {
 
     return (
         <div className=" bg-gray-100 sm:p-10">
-            <div className="flex items-center gap-4 mb-2 justify-end">
+            {/* <div className="flex items-center gap-4 mb-2 justify-end">
                 <button
                     onClick={() => navigate(-1)}
                     className="flex items-center gap-1 text-gray-600 hover:text-green-700"
@@ -44,14 +44,20 @@ export default function SettingsPage() {
                 </button>
 
                
-            </div>
+            </div> */}
              <h1 className="text-2xl font-bold">Settings</h1>
 
             {/* ======= Tabs ======= */}
             <div className="flex gap-4 border-b mb-2 mt-2">
+                 <button
+                    onClick={() => setActiveTab("personal")}
+                    className={`py-2 font-medium ${activeTab === "personal" ? "border-b-4 border-green-600 text-green-600" : "text-gray-600"}`}
+                >
+                    Personal Info
+                </button>
                 <button
                     onClick={() => setActiveTab("security")}
-                    className={`py-2 font-medium ${activeTab === "security" ? "border-b-4 border-green-600 text-green-600" : "text-gray-600"}`}
+                    className={`px-4 py-2 font-medium ${activeTab === "security" ? "border-b-4 border-green-600 text-green-600" : "text-gray-600"}`}
                 >
                     Security
                 </button>
@@ -61,12 +67,7 @@ export default function SettingsPage() {
                 >
                     Account Details
                 </button>
-                <button
-                    onClick={() => setActiveTab("personal")}
-                    className={`px-4 py-2 font-medium ${activeTab === "personal" ? "border-b-4 border-green-600 text-green-600" : "text-gray-600"}`}
-                >
-                    Personal Info
-                </button>
+               
             </div>
 
             {/* ======= Security Tab ======= */}

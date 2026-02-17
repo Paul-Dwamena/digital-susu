@@ -1,7 +1,7 @@
 // AuthLayout.tsx
 const AuthLayout = ({ children }) => {
   return (
-    <div className="min-h-screen flex flex-col md:flex-row bg-gray-100">
+    <div className="h-screen flex flex-col md:flex-row bg-gray-100">
 
       <div className="w-full md:w-1/2  flex items-center justify-center md:justify-start p-6 md:p-16 flex-1">
   <div className="w-full  md:w-2/3">
