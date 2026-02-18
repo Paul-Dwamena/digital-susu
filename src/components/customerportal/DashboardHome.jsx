@@ -78,10 +78,10 @@ export default function DashboardHome() {
     return (
         <>
             {/* Welcome Section */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between md:mb-8 mb-4 gap-4">
                 <div>
-                    <h2 className="text-2xl font-semibold">Welcome back, Paul 👋</h2>
-                    <p className="text-gray-500">Here's your Susu performance today.</p>
+                    <h2 className="md:text-2xl text-xl font-semibold">Welcome back, Paul 👋</h2>
+                    <p className="text-gray-500 md:text-base text-sm">Here's your Susu performance today.</p>
                 </div>
 
                 {/* Credibility Score */}
@@ -94,35 +94,36 @@ export default function DashboardHome() {
                             onClick={() => setShowCredibilityModal(true)}
                         />
                     </div>
-                    <span className="text-lg font-bold text-green-600">92%</span>
+                    <span className="md:text-lg font-bold text-green-600">92%</span>
                 </div>
             </div>
 
             {/* Stats Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-6 md:mb-10 mb-5">
                 <div className="bg-white p-6 rounded-2xl shadow-sm">
                     <p className="text-gray-500 mb-2">My Circles</p>
-                    <h3 className="text-3xl font-bold">128</h3>
+                    <h3 className="md:text-3xl text-lg font-bold">128</h3>
                     <span className="text-green-600 text-sm">+4.2%</span>
                 </div>
                 <div className="bg-white p-6 rounded-2xl shadow-sm">
                     <p className="text-gray-500 mb-2">Total Contributions</p>
-                    <h3 className="text-3xl font-bold">₵89,582.00</h3>
+                    <h3 className="md:text-3xl text-lg font-bold">₵89,582.00</h3>
                     <span className="text-green-600 text-sm">+2.1%</span>
                 </div>
                 <div className="bg-white p-6 rounded-2xl shadow-sm">
                     <p className="text-gray-500 mb-2">Total Payouts</p>
-                    <h3 className="text-3xl font-bold">₵49,497.00</h3>
+                    <h3 className="md:text-3xl text-lg font-bold">₵49,497.00</h3>
                     <span className="text-red-500 text-sm">-1.2%</span>
                 </div>
             </div>
-
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4"> <div className="relative w-full sm:w-96"> <Search size={18} className="absolute left-3 top-2.5 text-gray-400" /> <input className="pl-10 pr-4 py-2 border rounded-lg bg-white w-full" placeholder="Search circles..." /> </div> <button className="flex items-center gap-2 bg-gray-800 text-white px-5 py-2 rounded-xl w-full sm:w-auto justify-center"> <Plus size={16} /> New Circle </button> </div>
+            <h2 className="md:text-xl text-lg p-1 font-semibold mb-2">My Circles</h2>
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2 md:gap-4"> <div className="relative w-full sm:w-96"> <Search size={18} className="absolute left-3 top-2.5 text-gray-400" /> <input className="pl-10 pr-4 py-2 border rounded-lg bg-white w-full" placeholder="Search circles..." /> </div> <button className="flex items-center gap-2 bg-gray-800 text-white px-5 py-2 rounded-xl w-full sm:w-auto justify-center text-sm md:text-base"> <Plus size={16} /> New Circle </button> </div>
 
             {/* Table */}
-            <div className="overflow-x-auto bg-white rounded-2xl shadow-sm">
+
+            <div className="overflow-x-auto bg-white md:rounded-2xl rounded-xl shadow-sm">
                 <table className="min-w-[700px] w-full text-left">
-                    <thead className="bg-gray-50 text-gray-500 text-sm">
+                    <thead className="bg-gray-50 text-gray-500 md:text-sm text-xs">
                         <tr>
                             <th className="p-4">Circle Name</th>
                             <th className="p-4">Members</th>
@@ -135,7 +136,7 @@ export default function DashboardHome() {
                     </thead>
                     <tbody className="text-gray-700">
                         {circles.map((circle) => (
-                            <tr key={circle.id} className="border-t hover:bg-gray-50">
+                            <tr key={circle.id} className="border-t hover:bg-gray-50 text-xs md:text-base">
                                 <td className="p-4 font-medium">{circle.name}</td>
                                 <td className="p-4">{circle.members.length}</td>
                                 <td className="p-4">₵{circle.amount}</td>

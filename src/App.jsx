@@ -6,6 +6,7 @@ import SettingsPage from "./components/customerportal/Settings";
 import { RouterProvider, createBrowserRouter } from "react-router";
 import DashboardLayout from "./components/customerportal/DashboardLayout";
 import DashboardHome from "./components/customerportal/DashboardHome";
+import CirclesPage from "./components/customerportal/CirclePage";
 
 const router = createBrowserRouter([
   {
@@ -26,6 +27,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <DashboardHome /> },
       { path: "settings", element: <SettingsPage /> },
+      { path: "circles", element: <CirclesPage /> },
     ],
   },
 ]);

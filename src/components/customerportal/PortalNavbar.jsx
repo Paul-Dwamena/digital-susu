@@ -13,7 +13,7 @@ export default function PortalNavbar({ activeTab, setActiveTab }) {
         navigate("/dashboard");
         break;
       case "Circles":
-        navigate("/dashboard/");
+        navigate("circles");
         break;
       case "Reports":
         navigate("/dashboard/");
@@ -27,7 +27,7 @@ export default function PortalNavbar({ activeTab, setActiveTab }) {
   };
 
   return (
-    <div className="flex gap-6 flex-wrap">
+    <div className="flex gap-4 md:gap-6">
       {tabs.map((tab) => (
         <div
           key={tab}

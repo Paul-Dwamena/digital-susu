@@ -27,7 +27,7 @@ export default function DashboardLayout() {
           Digital Susu
         </h1>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-6 w-full sm:w-auto">
+        <div className="flex flex-col  sm:flex-row items-start sm:items-center gap-3 sm:gap-6 w-full sm:w-auto">
           <PortalNavbar
             activeTab={isSettingsPage ? null : activeTab}
             setActiveTab={setActiveTab}
@@ -54,7 +54,7 @@ export default function DashboardLayout() {
       </div>
 
       {/* ================= CHILD ROUTES ================= */}
-      <div className="flex-1 p-6 sm:p-10">
+      <div className="flex-1 p-5 sm:p-10">
         <Outlet />
       </div>
 
